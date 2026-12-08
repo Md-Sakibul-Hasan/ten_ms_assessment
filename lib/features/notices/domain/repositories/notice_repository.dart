@@ -3,10 +3,13 @@ import '../entities/notice.dart';
 /// Contract for reading and updating notices.
 ///
 /// Implementations live in the data layer. Presentation depends only on this
-/// interface, never on the concrete repository or data sources.
+/// interface, never on the concrete repository, data sources or Dio.
 abstract interface class NoticeRepository {
-  /// Returns notices, optionally limited to unread ones.
-  Future<List<Notice>> getNotices({bool unreadOnly = false});
+  /// Returns every notice, newest first.
+  Future<List<Notice>> getNotices();
+
+  /// Returns only notices that are still unread.
+  Future<List<Notice>> getUnreadNotices();
 
   /// Marks a single notice as read.
   Future<void> markAsRead(String id);
