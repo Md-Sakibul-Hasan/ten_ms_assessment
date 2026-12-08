@@ -14,7 +14,12 @@ Future<void> main() async {
       supportedLocales: AppLocalization.supportedLocales,
       path: AppLocalization.path,
       fallbackLocale: AppLocalization.fallbackLocale,
-      child: const ProviderScope(child: App()),
+      child: ProviderScope(
+        // Surface errors to the UI instead of silently retrying; the board
+        // offers an explicit Retry action.
+        retry: (retryCount, error) => null,
+        child: const App(),
+      ),
     ),
   );
 }

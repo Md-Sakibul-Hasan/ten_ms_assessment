@@ -1,9 +1,24 @@
 {
   "appTitle": "নোটিশ বোর্ড",
-  "homeTitle": "নোটিশ",
-  "homeSubtitle": "সর্বশেষ আপডেটের সাথে আপডেট থাকুন।",
-  "comingSoon": "নোটিশ শীঘ্রই আসছে।",
-  "languageName": "বাংলা",
+  "notices": {
+    "title": "নোটিশ",
+    "filterAll": "সব",
+    "filterUnread": "অপঠিত",
+    "unreadCount": "{{count}}টি অপঠিত",
+    "markAllRead": "সব পড়া হিসেবে চিহ্নিত করুন",
+    "markAllReadDone": "সব নোটিশ পড়া হিসেবে চিহ্নিত হয়েছে।",
+    "errorTitle": "নোটিশ লোড করা যায়নি",
+    "emptyTitle": "এখনো কোনো নোটিশ নেই",
+    "emptySubtitle": "নতুন নোটিশ এখানে দেখা যাবে।",
+    "allCaughtUpTitle": "সব পড়া হয়ে গেছে",
+    "allCaughtUpSubtitle": "এখন কোনো অপঠিত নোটিশ নেই।",
+    "attachment": "সংযুক্তি",
+    "category": {
+      "classes": "ক্লাস",
+      "general": "সাধারণ",
+      "exams": "পরীক্ষা"
+    }
+  },
   "common": {
     "retry": "আবার চেষ্টা করুন",
     "loading": "লোড হচ্ছে",
@@ -11,6 +26,9 @@
     "empty": "এখনো কিছু নেই।"
   },
   "settings": {
+    "language": "ভাষা",
+    "english": "English",
+    "bengali": "বাংলা",
     "theme": "থিম",
     "system": "সিস্টেম",
     "light": "লাইট",

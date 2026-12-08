@@ -8,40 +8,35 @@ part of 'theme_mode_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// App-wide theme mode. Defaults to following the system setting.
+/// App-wide theme mode. Defaults to following the system setting and can be
+/// changed from the notice board menu.
 
-@ProviderFor(themeMode)
-final themeModeProvider = ThemeModeProvider._();
+@ProviderFor(ThemeModeController)
+final themeModeControllerProvider = ThemeModeControllerProvider._();
 
-/// App-wide theme mode. Defaults to following the system setting.
-
-final class ThemeModeProvider
-    extends $FunctionalProvider<ThemeMode, ThemeMode, ThemeMode>
-    with $Provider<ThemeMode> {
-  /// App-wide theme mode. Defaults to following the system setting.
-  ThemeModeProvider._()
+/// App-wide theme mode. Defaults to following the system setting and can be
+/// changed from the notice board menu.
+final class ThemeModeControllerProvider
+    extends $NotifierProvider<ThemeModeController, ThemeMode> {
+  /// App-wide theme mode. Defaults to following the system setting and can be
+  /// changed from the notice board menu.
+  ThemeModeControllerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'themeModeProvider',
-        isAutoDispose: true,
+        name: r'themeModeControllerProvider',
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$themeModeHash();
+  String debugGetCreateSourceHash() => _$themeModeControllerHash();
 
   @$internal
   @override
-  $ProviderElement<ThemeMode> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  ThemeMode create(Ref ref) {
-    return themeMode(ref);
-  }
+  ThemeModeController create() => ThemeModeController();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(ThemeMode value) {
@@ -52,4 +47,26 @@ final class ThemeModeProvider
   }
 }
 
-String _$themeModeHash() => r'bc1707c867e57d3369caf78f8866cd6b805fba01';
+String _$themeModeControllerHash() =>
+    r'9770debf57e4078a4b9a1e9a4988da5476c42d3b';
+
+/// App-wide theme mode. Defaults to following the system setting and can be
+/// changed from the notice board menu.
+
+abstract class _$ThemeModeController extends $Notifier<ThemeMode> {
+  ThemeMode build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<ThemeMode, ThemeMode>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<ThemeMode, ThemeMode>,
+              ThemeMode,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

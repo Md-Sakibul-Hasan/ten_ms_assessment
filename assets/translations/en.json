@@ -1,9 +1,24 @@
 {
   "appTitle": "Notice Board",
-  "homeTitle": "Notices",
-  "homeSubtitle": "Stay up to date with the latest updates.",
-  "comingSoon": "Notices are on the way.",
-  "languageName": "English",
+  "notices": {
+    "title": "Notices",
+    "filterAll": "All",
+    "filterUnread": "Unread",
+    "unreadCount": "{{count}} unread",
+    "markAllRead": "Mark all read",
+    "markAllReadDone": "All notices marked as read.",
+    "errorTitle": "Couldn't load notices",
+    "emptyTitle": "No notices yet",
+    "emptySubtitle": "New notices will appear here.",
+    "allCaughtUpTitle": "You're all caught up",
+    "allCaughtUpSubtitle": "There are no unread notices right now.",
+    "attachment": "Attachment",
+    "category": {
+      "classes": "Classes",
+      "general": "General",
+      "exams": "Exams"
+    }
+  },
   "common": {
     "retry": "Retry",
     "loading": "Loading",
@@ -11,6 +26,9 @@
     "empty": "Nothing here yet."
   },
   "settings": {
+    "language": "Language",
+    "english": "English",
+    "bengali": "বাংলা",
     "theme": "Theme",
     "system": "System",
     "light": "Light",
