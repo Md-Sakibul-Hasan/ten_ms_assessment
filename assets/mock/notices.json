@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় অনুষ্ঠিত হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Weekly quiz schedule",
+      "title_bn": "সাপ্তাহিক কুইজের সময়সূচি",
+      "body_en": "The weekly quiz will be held every Friday at 3 PM.",
+      "body_bn": "সাপ্তাহিক কুইজ প্রতি শুক্রবার বিকাল ৩টায় অনুষ্ঠিত হবে।",
+      "published_at": "08:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "The library is now open until 8 PM on weekdays.",
+      "body_bn": "সপ্তাহের কর্মদিবসে লাইব্রেরি এখন রাত ৮টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "10:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_008",
+      "category": "classes",
+      "title_en": "New physics batch starting",
+      "title_bn": "নতুন ফিজিক্স ব্যাচ শুরু হচ্ছে",
+      "body_en": "A new physics batch begins next Sunday. Register at the front desk.",
+      "body_bn": "আগামী রবিবার নতুন ফিজিক্স ব্যাচ শুরু হবে। ফ্রন্ট ডেস্কে রেজিস্ট্রেশন করুন।",
+      "published_at": "12:05:00",
+      "is_read": false,
+      "attachment_url": "https://example.com/syllabus.pdf"
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Result published",
+      "title_bn": "ফলাফল প্রকাশিত হয়েছে",
+      "body_en": "The results of Model Test 1 are now available online.",
+      "body_bn": "মডেল টেস্ট ১-এর ফলাফল এখন অনলাইনে পাওয়া যাচ্ছে।",
+      "published_at": "14:40:00",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "general",
+      "title_en": "Parent-teacher meeting",
+      "title_bn": "অভিভাবক-শিক্ষক সভা",
+      "body_en": "A parent-teacher meeting will be held this Saturday at 11 AM.",
+      "body_bn": "এই শনিবার সকাল ১১টায় অভিভাবক-শিক্ষক সভা অনুষ্ঠিত হবে।",
+      "published_at": "15:10:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "classes",
+      "title_en": "Chemistry practical note",
+      "title_bn": "রসায়ন ব্যবহারিক নোট",
+      "body_en": "Download the updated chemistry practical note for this term.",
+      "body_bn": "এই টার্মের হালনাগাদ রসায়ন ব্যবহারিক নোট ডাউনলোড করুন।",
+      "published_at": "18:25:00",
+      "is_read": false,
+      "attachment_url": "https://example.com/chemistry-practical.pdf"
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Holiday bus schedule",
+      "title_bn": "ছুটির দিনের বাসের সময়সূচি",
+      "body_en": "Bus service will follow the holiday schedule during the break.",
+      "body_bn": "বিরতির সময় বাস সার্ভিস ছুটির দিনের সময়সূচি অনুসরণ করবে।",
+      "published_at": "20:00:00",
+      "is_read": true
+    }
+  ]
+}
