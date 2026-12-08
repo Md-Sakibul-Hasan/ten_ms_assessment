@@ -15,5 +15,13 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark"
+  },
+  "errors": {
+    "network": "No internet connection.",
+    "timeout": "The request timed out. Please try again.",
+    "server": "Something went wrong on our side.",
+    "parsing": "We couldn't read the response.",
+    "cache": "Local data is unavailable.",
+    "unknown": "Something unexpected happened."
   }
 }

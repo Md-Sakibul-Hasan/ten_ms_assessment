@@ -20,15 +20,15 @@ final class ThemeModeProvider
     with $Provider<ThemeMode> {
   /// App-wide theme mode. Defaults to following the system setting.
   ThemeModeProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'themeModeProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'themeModeProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$themeModeHash();

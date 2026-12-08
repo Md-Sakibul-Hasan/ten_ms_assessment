@@ -2,9 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/theme/app_theme.dart';
+import '../core/theme/theme_mode_provider.dart';
 import 'router/app_router.dart';
-import 'theme/app_theme.dart';
-import 'theme/theme_mode_provider.dart';
 
 /// Root widget: wires localization, routing and light/dark theming together.
 class App extends ConsumerWidget {

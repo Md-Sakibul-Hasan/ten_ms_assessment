@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
-import 'app/localization/app_localizations.dart';
+import 'core/localization/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,9 +14,7 @@ Future<void> main() async {
       supportedLocales: AppLocalization.supportedLocales,
       path: AppLocalization.path,
       fallbackLocale: AppLocalization.fallbackLocale,
-      child: const ProviderScope(
-        child: App(),
-      ),
+      child: const ProviderScope(child: App()),
     ),
   );
 }

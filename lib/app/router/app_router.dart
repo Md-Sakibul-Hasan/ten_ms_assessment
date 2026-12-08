@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../shared/presentation/placeholder_screen.dart';
+import '../../features/notices/presentation/screens/placeholder_screen.dart';
 
 /// Single source of truth for navigation. Feature routes will be added here
 /// as the notices feature is built out.

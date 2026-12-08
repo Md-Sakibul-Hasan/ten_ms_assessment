@@ -8,45 +8,47 @@ import 'app_spacing.dart';
 /// Both variants share the same component styling so the app feels identical
 /// when the OS switches appearance; only the colour scheme changes.
 abstract final class AppTheme {
-  static final ColorScheme _lightScheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primary,
-    brightness: Brightness.light,
-  ).copyWith(
-    primary: AppColors.primary,
-    onPrimary: AppColors.onPrimary,
-    secondary: AppColors.primaryStrong,
-    surface: AppColors.surfaceLight,
-    onSurface: AppColors.ink,
-    onSurfaceVariant: AppColors.inkMuted,
-    error: AppColors.danger,
-    onError: AppColors.onPrimary,
-    outlineVariant: AppColors.outlineLight,
-  );
+  static final ColorScheme _lightScheme =
+      ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: Brightness.light,
+      ).copyWith(
+        primary: AppColors.primary,
+        onPrimary: AppColors.onPrimary,
+        secondary: AppColors.primaryStrong,
+        surface: AppColors.surfaceLight,
+        onSurface: AppColors.ink,
+        onSurfaceVariant: AppColors.inkMuted,
+        error: AppColors.danger,
+        onError: AppColors.onPrimary,
+        outlineVariant: AppColors.outlineLight,
+      );
 
-  static final ColorScheme _darkScheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primary,
-    brightness: Brightness.dark,
-  ).copyWith(
-    primary: AppColors.primaryOnDark,
-    onPrimary: AppColors.ink,
-    secondary: AppColors.primary,
-    surface: AppColors.surfaceDark,
-    onSurface: AppColors.primarySoft,
-    onSurfaceVariant: AppColors.inkMutedOnDark,
-    error: AppColors.danger,
-    onError: AppColors.onPrimary,
-    outlineVariant: AppColors.outlineDark,
-  );
+  static final ColorScheme _darkScheme =
+      ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: AppColors.primaryOnDark,
+        onPrimary: AppColors.ink,
+        secondary: AppColors.primary,
+        surface: AppColors.surfaceDark,
+        onSurface: AppColors.primarySoft,
+        onSurfaceVariant: AppColors.inkMutedOnDark,
+        error: AppColors.danger,
+        onError: AppColors.onPrimary,
+        outlineVariant: AppColors.outlineDark,
+      );
 
   static ThemeData light() => _build(
-        colorScheme: _lightScheme,
-        scaffoldBackground: AppColors.canvasLight,
-      );
+    colorScheme: _lightScheme,
+    scaffoldBackground: AppColors.canvasLight,
+  );
 
   static ThemeData dark() => _build(
-        colorScheme: _darkScheme,
-        scaffoldBackground: AppColors.canvasDark,
-      );
+    colorScheme: _darkScheme,
+    scaffoldBackground: AppColors.canvasDark,
+  );
 
   static ThemeData _build({
     required ColorScheme colorScheme,

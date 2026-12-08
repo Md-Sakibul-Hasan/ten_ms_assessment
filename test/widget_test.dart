@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ten_ms_assessment/app/theme/app_theme.dart';
+import 'package:ten_ms_assessment/core/theme/app_theme.dart';
 
 void main() {
   test('light and dark themes are Material 3 with matching brightness', () {
