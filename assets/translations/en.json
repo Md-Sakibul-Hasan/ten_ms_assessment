@@ -1,0 +1,19 @@
+{
+  "appTitle": "Notice Board",
+  "homeTitle": "Notices",
+  "homeSubtitle": "Stay up to date with the latest updates.",
+  "comingSoon": "Notices are on the way.",
+  "languageName": "English",
+  "common": {
+    "retry": "Retry",
+    "loading": "Loading",
+    "error": "Something went wrong.",
+    "empty": "Nothing here yet."
+  },
+  "settings": {
+    "theme": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  }
+}
