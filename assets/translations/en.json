@@ -4,9 +4,11 @@
     "title": "Notices",
     "filterAll": "All",
     "filterUnread": "Unread",
-    "unreadCount": "{{count}} unread",
     "markAllRead": "Mark all read",
-    "markAllReadDone": "All notices marked as read.",
+    "new": "New",
+    "markReadFailed": "Couldn't mark as read",
+    "markAllFailed": "Couldn't mark all as read",
+    "retryAction": "RETRY",
     "errorTitle": "Couldn't load notices",
     "emptyTitle": "No notices yet",
     "emptySubtitle": "New notices will appear here.",
@@ -20,19 +22,7 @@
     }
   },
   "common": {
-    "retry": "Retry",
-    "loading": "Loading",
-    "error": "Something went wrong.",
-    "empty": "Nothing here yet."
-  },
-  "settings": {
-    "language": "Language",
-    "english": "English",
-    "bengali": "বাংলা",
-    "theme": "Theme",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark"
+    "retry": "Retry"
   },
   "errors": {
     "network": "No internet connection.",

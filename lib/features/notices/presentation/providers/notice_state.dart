@@ -16,8 +16,4 @@ abstract class NoticeState with _$NoticeState {
 
   /// Number of notices that are still unread.
   int get unreadCount => notices.where((notice) => !notice.isRead).length;
-
-  /// Unread notices computed locally from the current data.
-  List<Notice> get unreadNotices =>
-      notices.where((notice) => !notice.isRead).toList(growable: false);
 }

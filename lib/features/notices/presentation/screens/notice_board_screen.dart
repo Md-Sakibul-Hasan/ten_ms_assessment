@@ -4,92 +4,80 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/errors/failure.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/theme_mode_provider.dart';
 import '../../domain/entities/notice.dart';
 import '../providers/expanded_notice.dart';
 import '../providers/notice_controller.dart';
 import '../providers/notice_filter.dart';
 import '../providers/notice_selectors.dart';
 import '../widgets/notice_card.dart';
-import '../widgets/notice_filter_bar.dart';
-import '../widgets/notice_states.dart';
-import '../widgets/unread_badge.dart';
-
-enum _AppMenuAction { toggleLanguage, themeSystem, themeLight, themeDark }
+import '../widgets/notice_empty_state.dart';
+import '../widgets/notice_error_state.dart';
+import '../widgets/notice_filter_chips.dart';
+import '../widgets/notice_skeleton.dart';
 
 /// The single notice-board screen: filters, list, and all read interactions.
-class NoticeBoardScreen extends ConsumerWidget {
+class NoticeBoardScreen extends ConsumerStatefulWidget {
   const NoticeBoardScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NoticeBoardScreen> createState() => _NoticeBoardScreenState();
+}
+
+class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
+  bool _markAllInFlight = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final visible = ref.watch(visibleNoticesProvider);
     final unread = ref.watch(unreadCountProvider);
     final filter = ref.watch(noticeFilterControllerProvider);
     final expandedId = ref.watch(expandedNoticeControllerProvider);
-    final themeMode = ref.watch(themeModeControllerProvider);
 
     return Scaffold(
+      backgroundColor: scheme.surface,
       appBar: AppBar(
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('notices.title'.tr()),
-            if (unread > 0) ...[
-              const SizedBox(width: AppSpacing.sm),
-              UnreadBadge(count: unread),
-            ],
-          ],
+        backgroundColor: scheme.surface,
+        title: Text(
+          'notices.title'.tr(),
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: scheme.onSurface,
+          ),
         ),
         actions: [
-          IconButton(
-            onPressed: unread > 0 ? () => _markAllRead(context, ref) : null,
-            tooltip: 'notices.markAllRead'.tr(),
-            icon: const Icon(Icons.done_all_rounded),
-          ),
-          PopupMenuButton<_AppMenuAction>(
-            tooltip: 'settings.theme'.tr(),
-            onSelected: (action) => _onMenuAction(context, ref, action),
-            itemBuilder: (context) {
-              final isBn = context.locale.languageCode == 'bn';
-              return <PopupMenuEntry<_AppMenuAction>>[
-                PopupMenuItem<_AppMenuAction>(
-                  value: _AppMenuAction.toggleLanguage,
-                  child: Row(
-                    children: [
-                      const Icon(Icons.translate_rounded, size: 20),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(child: Text('settings.language'.tr())),
-                      Text(
-                        isBn
-                            ? 'settings.english'.tr()
-                            : 'settings.bengali'.tr(),
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                    ],
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.sm),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 168),
+              child: TextButton(
+                onPressed: unread == 0 || _markAllInFlight
+                    ? null
+                    : _markAllRead,
+                style: TextButton.styleFrom(
+                  foregroundColor: scheme.primary,
+                  disabledForegroundColor: scheme.onSurfaceVariant.withValues(
+                    alpha: 0.45,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                  ),
+                  minimumSize: const Size(0, 40),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  textStyle: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                const PopupMenuDivider(),
-                CheckedPopupMenuItem<_AppMenuAction>(
-                  value: _AppMenuAction.themeSystem,
-                  checked: themeMode == ThemeMode.system,
-                  child: Text('settings.system'.tr()),
+                child: Text(
+                  'notices.markAllRead'.tr(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                CheckedPopupMenuItem<_AppMenuAction>(
-                  value: _AppMenuAction.themeLight,
-                  checked: themeMode == ThemeMode.light,
-                  child: Text('settings.light'.tr()),
-                ),
-                CheckedPopupMenuItem<_AppMenuAction>(
-                  value: _AppMenuAction.themeDark,
-                  checked: themeMode == ThemeMode.dark,
-                  child: Text('settings.dark'.tr()),
-                ),
-              ];
-            },
+              ),
+            ),
           ),
         ],
       ),
@@ -97,10 +85,11 @@ class NoticeBoardScreen extends ConsumerWidget {
         top: false,
         child: Column(
           children: [
-            const NoticeFilterBar(),
+            const NoticeFilterChips(),
             Expanded(
               child: RefreshIndicator(
-                onRefresh: () => _refresh(context, ref),
+                color: scheme.primary,
+                onRefresh: _refresh,
                 child: visible.when(
                   data: (notices) {
                     if (notices.isEmpty) {
@@ -112,7 +101,7 @@ class NoticeBoardScreen extends ConsumerWidget {
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.fromLTRB(
                         AppSpacing.lg,
-                        AppSpacing.sm,
+                        AppSpacing.xs,
                         AppSpacing.lg,
                         AppSpacing.xxl,
                       ),
@@ -122,9 +111,10 @@ class NoticeBoardScreen extends ConsumerWidget {
                       itemBuilder: (context, index) {
                         final notice = notices[index];
                         return NoticeCard(
+                          key: ValueKey(notice.id),
                           notice: notice,
                           isExpanded: expandedId == notice.id,
-                          onTap: () => _onNoticeTap(context, ref, notice),
+                          onTap: () => _onNoticeTap(notice),
                         );
                       },
                     );
@@ -132,7 +122,7 @@ class NoticeBoardScreen extends ConsumerWidget {
                   loading: () => const NoticeSkeletonList(),
                   error: (error, _) => NoticeErrorState(
                     error: error,
-                    onRetry: () => _refresh(context, ref),
+                    onRetry: _refresh,
                   ),
                 ),
               ),
@@ -143,20 +133,19 @@ class NoticeBoardScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _refresh(BuildContext context, WidgetRef ref) async {
+  Future<void> _refresh() async {
     try {
       await ref.read(noticeControllerProvider.notifier).refresh();
     } catch (error) {
-      if (!context.mounted) return;
-      _showFailure(context, error, onRetry: () => _refresh(context, ref));
+      if (!mounted) return;
+      _showFailureSnackBar(
+        message: Failure.fromException(error).messageKey.tr(),
+        onRetry: _refresh,
+      );
     }
   }
 
-  Future<void> _onNoticeTap(
-    BuildContext context,
-    WidgetRef ref,
-    Notice notice,
-  ) async {
+  Future<void> _onNoticeTap(Notice notice) async {
     final expanded = ref.read(expandedNoticeControllerProvider.notifier);
     if (ref.read(expandedNoticeControllerProvider) == notice.id) {
       expanded.collapse();
@@ -168,89 +157,77 @@ class NoticeBoardScreen extends ConsumerWidget {
 
     try {
       await ref.read(noticeControllerProvider.notifier).markAsRead(notice.id);
-    } catch (error) {
-      if (!context.mounted) return;
-      _showFailure(
-        context,
-        error,
-        onRetry: () => _retryMarkRead(context, ref, notice.id),
+    } catch (_) {
+      if (!mounted) return;
+      _showFailureSnackBar(
+        message: 'notices.markReadFailed'.tr(),
+        onRetry: () => _retryMarkRead(notice.id),
       );
     }
   }
 
-  Future<void> _retryMarkRead(
-    BuildContext context,
-    WidgetRef ref,
-    String id,
-  ) async {
+  Future<void> _retryMarkRead(String id) async {
     try {
       await ref.read(noticeControllerProvider.notifier).markAsRead(id);
-    } catch (error) {
-      if (!context.mounted) return;
-      _showFailure(
-        context,
-        error,
-        onRetry: () => _retryMarkRead(context, ref, id),
+    } catch (_) {
+      if (!mounted) return;
+      _showFailureSnackBar(
+        message: 'notices.markReadFailed'.tr(),
+        onRetry: () => _retryMarkRead(id),
       );
     }
   }
 
-  Future<void> _markAllRead(BuildContext context, WidgetRef ref) async {
+  Future<void> _markAllRead() async {
+    if (_markAllInFlight) return;
+
+    setState(() => _markAllInFlight = true);
     try {
       await ref.read(noticeControllerProvider.notifier).markAllAsRead();
-      if (!context.mounted) return;
-      final messenger = ScaffoldMessenger.of(context);
-      messenger.hideCurrentSnackBar();
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text('notices.markAllReadDone'.tr()),
-          duration: AppConstants.feedbackDuration,
-        ),
+    } catch (_) {
+      if (!mounted) return;
+      _showFailureSnackBar(
+        message: 'notices.markAllFailed'.tr(),
+        onRetry: _markAllRead,
       );
-    } catch (error) {
-      if (!context.mounted) return;
-      _showFailure(context, error, onRetry: () => _markAllRead(context, ref));
+    } finally {
+      if (mounted) setState(() => _markAllInFlight = false);
     }
   }
 
-  void _showFailure(
-    BuildContext context,
-    Object error, {
+  void _showFailureSnackBar({
+    required String message,
     required VoidCallback onRetry,
   }) {
-    final failure = Failure.fromException(error);
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        content: Text(failure.messageKey.tr()),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.ink,
         duration: AppConstants.feedbackDuration,
-        action: SnackBarAction(label: 'common.retry'.tr(), onPressed: onRetry),
+        margin: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          0,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        ),
+        content: Text(
+          message,
+          style: const TextStyle(
+            color: AppColors.onPrimary,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        action: SnackBarAction(
+          label: 'notices.retryAction'.tr(),
+          textColor: AppColors.retryAction,
+          onPressed: onRetry,
+        ),
       ),
     );
-  }
-
-  void _onMenuAction(
-    BuildContext context,
-    WidgetRef ref,
-    _AppMenuAction action,
-  ) {
-    switch (action) {
-      case _AppMenuAction.toggleLanguage:
-        final isBn = context.locale.languageCode == 'bn';
-        context.setLocale(Locale(isBn ? 'en' : 'bn'));
-        break;
-      case _AppMenuAction.themeSystem:
-        ref
-            .read(themeModeControllerProvider.notifier)
-            .setMode(ThemeMode.system);
-        break;
-      case _AppMenuAction.themeLight:
-        ref.read(themeModeControllerProvider.notifier).setMode(ThemeMode.light);
-        break;
-      case _AppMenuAction.themeDark:
-        ref.read(themeModeControllerProvider.notifier).setMode(ThemeMode.dark);
-        break;
-    }
   }
 }

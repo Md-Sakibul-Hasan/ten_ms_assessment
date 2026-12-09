@@ -13,6 +13,7 @@ abstract final class AppColors {
   static const Color inkMuted = Color(0xFF4A6572);
   static const Color inkMutedOnDark = Color(0xFF9FB6C0);
   static const Color danger = Color(0xFFE5484D);
+  static const Color retryAction = Color(0xFFF59E0B);
   static const Color onPrimary = Color(0xFFFFFFFF);
 
   static const Color surfaceLight = Color(0xFFFFFFFF);

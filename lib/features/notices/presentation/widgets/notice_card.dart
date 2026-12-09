@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/notice.dart';
 import '../../domain/entities/notice_category.dart';
@@ -24,10 +25,19 @@ class NoticeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final accent = _categoryColor(context, notice.category);
     final isUnread = !notice.isRead;
+    final categoryLabel = 'notices.category.${notice.category.name}'.tr();
+    final borderColor = isUnread
+        ? scheme.outlineVariant
+        : scheme.outlineVariant.withValues(alpha: 0.55);
 
-    return Card(
+    return Material(
+      color: scheme.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        side: BorderSide(color: borderColor),
+      ),
       child: InkWell(
         onTap: onTap,
         child: AnimatedSize(
@@ -36,62 +46,81 @@ class NoticeCard extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    _CategoryPill(
-                      label: 'notices.category.${notice.category.name}'.tr(),
-                      color: accent,
-                    ),
-                    const Spacer(),
-                    if (isUnread) ...[
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: scheme.primary,
-                          shape: BoxShape.circle,
+                _CategoryIcon(category: notice.category, isUnread: isUnread),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              notice.localizedTitle(context),
+                              maxLines: isExpanded ? null : 2,
+                              overflow: isExpanded
+                                  ? null
+                                  : TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontSize: 16,
+                                height: 1.3,
+                                fontWeight: isUnread
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: isUnread
+                                    ? scheme.onSurface
+                                    : scheme.onSurfaceVariant.withValues(
+                                        alpha: 0.72,
+                                      ),
+                              ),
+                            ),
+                          ),
+                          if (isUnread) ...[
+                            const SizedBox(width: AppSpacing.sm),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Text(
+                                'notices.new'.tr(),
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: scheme.primary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        '${notice.displayTime} · $categoryLabel',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          height: 1.4,
+                          color: scheme.onSurfaceVariant.withValues(
+                            alpha: isUnread ? 1 : 0.8,
+                          ),
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.sm),
+                      if (isExpanded) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        Text(
+                          notice.localizedBody(context),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                            height: 1.5,
+                          ),
+                        ),
+                        if (notice.attachmentUrl != null) ...[
+                          const SizedBox(height: AppSpacing.md),
+                          _AttachmentChip(fileName: notice.attachmentFileName),
+                        ],
+                      ],
                     ],
-                    Text(
-                      notice.displayTime,
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  notice.localizedTitle(context),
-                  maxLines: isExpanded ? null : 2,
-                  overflow: isExpanded ? null : TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    height: 1.3,
-                    color: isUnread
-                        ? scheme.onSurface
-                        : scheme.onSurfaceVariant,
                   ),
                 ),
-                if (isExpanded) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    notice.localizedBody(context),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                      height: 1.5,
-                    ),
-                  ),
-                  if (notice.attachmentUrl != null) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    _AttachmentChip(fileName: notice.attachmentFileName),
-                  ],
-                ],
               ],
             ),
           ),
@@ -99,45 +128,46 @@ class NoticeCard extends StatelessWidget {
       ),
     );
   }
-
-  Color _categoryColor(BuildContext context, NoticeCategory category) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return switch (category) {
-      NoticeCategory.classes => scheme.primary,
-      NoticeCategory.exams =>
-        isDark ? const Color(0xFFFBBF24) : const Color(0xFFB45309),
-      NoticeCategory.general =>
-        isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
-    };
-  }
 }
 
-class _CategoryPill extends StatelessWidget {
-  const _CategoryPill({required this.label, required this.color});
+class _CategoryIcon extends StatelessWidget {
+  const _CategoryIcon({required this.category, required this.isUnread});
 
-  final String label;
-  final Color color;
+  final NoticeCategory category;
+  final bool isUnread;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final tileColor = isDark
+        ? scheme.primary.withValues(alpha: isUnread ? 0.18 : 0.10)
+        : AppColors.primarySoft.withValues(alpha: isUnread ? 1 : 0.55);
+    final iconColor = isUnread
+        ? switch (category) {
+            NoticeCategory.exams => AppColors.primaryStrong,
+            NoticeCategory.classes => scheme.onSurface,
+            NoticeCategory.general => scheme.onSurfaceVariant,
+          }
+        : scheme.onSurfaceVariant.withValues(alpha: 0.65);
+
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm + 2,
-        vertical: 3,
-      ),
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+        color: tileColor,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
       ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.2,
-        ),
+      child: Icon(
+        switch (category) {
+          NoticeCategory.exams => Icons.campaign_rounded,
+          NoticeCategory.classes => Icons.groups_rounded,
+          NoticeCategory.general => Icons.description_outlined,
+        },
+        size: 24,
+        color: iconColor,
       ),
     );
   }
@@ -150,7 +180,8 @@ class _AttachmentChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -175,9 +206,9 @@ class _AttachmentChip extends StatelessWidget {
               '${'notices.attachment'.tr()} · $fileName',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(
-                context,
-              ).textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],

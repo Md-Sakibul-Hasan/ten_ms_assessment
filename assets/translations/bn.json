@@ -4,9 +4,11 @@
     "title": "নোটিশ",
     "filterAll": "সব",
     "filterUnread": "অপঠিত",
-    "unreadCount": "{{count}}টি অপঠিত",
     "markAllRead": "সব পড়া হিসেবে চিহ্নিত করুন",
-    "markAllReadDone": "সব নোটিশ পড়া হিসেবে চিহ্নিত হয়েছে।",
+    "new": "নতুন",
+    "markReadFailed": "পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "markAllFailed": "সব নোটিশ পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "retryAction": "আবার চেষ্টা করুন",
     "errorTitle": "নোটিশ লোড করা যায়নি",
     "emptyTitle": "এখনো কোনো নোটিশ নেই",
     "emptySubtitle": "নতুন নোটিশ এখানে দেখা যাবে।",
@@ -20,19 +22,7 @@
     }
   },
   "common": {
-    "retry": "আবার চেষ্টা করুন",
-    "loading": "লোড হচ্ছে",
-    "error": "কিছু একটা সমস্যা হয়েছে।",
-    "empty": "এখনো কিছু নেই।"
-  },
-  "settings": {
-    "language": "ভাষা",
-    "english": "English",
-    "bengali": "বাংলা",
-    "theme": "থিম",
-    "system": "সিস্টেম",
-    "light": "লাইট",
-    "dark": "ডার্ক"
+    "retry": "আবার চেষ্টা করুন"
   },
   "errors": {
     "network": "ইন্টারনেট সংযোগ নেই।",

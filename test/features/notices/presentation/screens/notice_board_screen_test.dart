@@ -13,7 +13,6 @@ import 'package:ten_ms_assessment/features/notices/domain/entities/notice.dart';
 import 'package:ten_ms_assessment/features/notices/domain/entities/notice_category.dart';
 import 'package:ten_ms_assessment/features/notices/domain/repositories/notice_repository.dart';
 import 'package:ten_ms_assessment/features/notices/presentation/screens/notice_board_screen.dart';
-import 'package:ten_ms_assessment/features/notices/presentation/widgets/unread_badge.dart';
 
 Notice _notice(
   String id, {
@@ -138,7 +137,7 @@ class _MapAssetLoader extends AssetLoader {
 }
 
 void main() {
-  testWidgets('renders notices, filters and the unread badge', (tester) async {
+  testWidgets('renders notices, filters and the new badge', (tester) async {
     final repository = _FakeRepository([
       _notice('a', title: 'Unread notice'),
       _notice('b', title: 'Read notice', isRead: true),
@@ -150,8 +149,10 @@ void main() {
     expect(find.text('Unread notice'), findsOneWidget);
     expect(find.text('Read notice'), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
-    expect(find.text('Unread (1)'), findsOneWidget);
-    expect(find.byType(UnreadBadge), findsOneWidget);
+    expect(find.text('Unread'), findsOneWidget);
+    expect(find.text('Exams'), findsOneWidget);
+    expect(find.text('Classes'), findsOneWidget);
+    expect(find.text('New'), findsOneWidget);
     expect(repository.getCalls, 1);
   });
 
@@ -164,7 +165,7 @@ void main() {
     ]);
 
     await _pump(tester, repository);
-    await tester.tap(find.text('Unread (1)'));
+    await tester.tap(find.text('Unread'));
     await tester.pumpAndSettle();
 
     expect(find.text('Unread notice'), findsOneWidget);
@@ -182,13 +183,13 @@ void main() {
 
     await _pump(tester, repository);
     expect(find.text('Expanded body'), findsNothing);
-    expect(find.byType(UnreadBadge), findsOneWidget);
+    expect(find.text('New'), findsOneWidget);
 
     await tester.tap(find.text('Unread notice'));
     await tester.pumpAndSettle();
 
     expect(find.text('Expanded body'), findsOneWidget);
-    expect(find.byType(UnreadBadge), findsNothing);
+    expect(find.text('New'), findsNothing);
     expect(repository.markReadCalls, 1);
   });
 
@@ -199,15 +200,15 @@ void main() {
     ]);
 
     await _pump(tester, repository);
-    await tester.tap(find.byIcon(Icons.done_all_rounded));
+    await tester.tap(find.text('Mark all read'));
     await tester.pumpAndSettle();
 
     expect(repository.markAllCalls, 1);
-    expect(find.byType(UnreadBadge), findsNothing);
-    expect(find.text('All notices marked as read.'), findsOneWidget);
-
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
+    expect(find.text('New'), findsNothing);
+    final markAllButton = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, 'Mark all read'),
+    );
+    expect(markAllButton.onPressed, isNull);
   });
 
   testWidgets('shows an error state and retries successfully', (tester) async {
@@ -236,13 +237,13 @@ void main() {
     await tester.tap(find.text('Unread notice'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(UnreadBadge), findsOneWidget);
-    expect(find.text('Something went wrong on our side.'), findsOneWidget);
+    expect(find.text('New'), findsOneWidget);
+    expect(find.text("Couldn't mark as read"), findsOneWidget);
 
-    await tester.tap(find.text('Retry'));
+    await tester.tap(find.text('RETRY'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(UnreadBadge), findsNothing);
+    expect(find.text('New'), findsNothing);
     expect(repository.markReadCalls, 2);
 
     await tester.pump(const Duration(seconds: 5));
