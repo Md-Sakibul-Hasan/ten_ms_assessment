@@ -19,13 +19,8 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..repeat(reverse: true);
-
-  late final Animation<double> _opacity = Tween<double>(
-    begin: 0.45,
-    end: 0.95,
-  ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    duration: const Duration(milliseconds: 1400),
+  )..repeat();
 
   @override
   void dispose() {
@@ -35,32 +30,31 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _opacity,
-      child: ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.sm,
-          AppSpacing.lg,
-          AppSpacing.xxl,
-        ),
-        itemCount: widget.itemCount,
-        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-        itemBuilder: (_, _) => const _SkeletonCard(),
+    return ListView.separated(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.xs,
+        AppSpacing.lg,
+        AppSpacing.xxl,
       ),
+      itemCount: widget.itemCount,
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+      itemBuilder: (_, _) => _SkeletonCard(animation: _controller),
     );
   }
 }
 
 class _SkeletonCard extends StatelessWidget {
-  const _SkeletonCard();
+  const _SkeletonCard({required this.animation});
+
+  final Animation<double> animation;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final base = scheme.onSurface.withValues(alpha: 0.08);
+    final scheme = Theme.of(context).colorScheme;
+    final base = Color.lerp(scheme.surface, scheme.onSurface, 0.08)!;
+    final highlight = Color.lerp(scheme.surface, scheme.onSurface, 0.18)!;
 
     return Material(
       color: scheme.surface,
@@ -71,41 +65,81 @@ class _SkeletonCard extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _Bar(
-              width: 48,
-              height: 48,
-              radius: AppSpacing.radiusMd,
-              color: base,
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _Bar(
-                          width: double.infinity,
-                          height: 16,
-                          color: base,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.xl),
-                      _Bar(width: 28, height: 12, color: base),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  _Bar(width: 128, height: 12, color: base),
-                ],
+        child: _Shimmer(
+          animation: animation,
+          baseColor: base,
+          highlightColor: highlight,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _Bar(
+                width: 48,
+                height: 48,
+                radius: AppSpacing.radiusMd,
+                color: base,
               ),
-            ),
-          ],
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _Bar(
+                            width: double.infinity,
+                            height: 16,
+                            color: base,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.xl),
+                        _Bar(width: 28, height: 12, color: base),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    _Bar(width: 128, height: 12, color: base),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+class _Shimmer extends StatelessWidget {
+  const _Shimmer({
+    required this.animation,
+    required this.baseColor,
+    required this.highlightColor,
+    required this.child,
+  });
+
+  final Animation<double> animation;
+  final Color baseColor;
+  final Color highlightColor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: animation,
+      child: child,
+      builder: (context, child) {
+        final center = -1.5 + (3 * animation.value);
+
+        return ShaderMask(
+          blendMode: BlendMode.srcATop,
+          shaderCallback: (bounds) => LinearGradient(
+            begin: Alignment(center - 0.5, 0),
+            end: Alignment(center + 0.5, 0),
+            colors: <Color>[baseColor, highlightColor, baseColor],
+          ).createShader(bounds),
+          child: child,
+        );
+      },
     );
   }
 }

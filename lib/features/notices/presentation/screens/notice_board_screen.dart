@@ -120,10 +120,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
                     );
                   },
                   loading: () => const NoticeSkeletonList(),
-                  error: (error, _) => NoticeErrorState(
-                    error: error,
-                    onRetry: _refresh,
-                  ),
+                  error: (_, _) => NoticeErrorState(onRetry: _refresh),
                 ),
               ),
             ),

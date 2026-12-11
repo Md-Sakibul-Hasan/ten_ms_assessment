@@ -23,7 +23,7 @@ class NoticeEmptyState extends StatelessWidget {
         : 'notices.emptySubtitle'.tr();
     final icon = isUnreadFilter
         ? Icons.mark_email_read_outlined
-        : Icons.inbox_outlined;
+        : Icons.campaign_rounded;
 
     return _CenteredScrollable(
       child: Column(
