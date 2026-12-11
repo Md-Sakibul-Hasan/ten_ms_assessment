@@ -16,6 +16,7 @@
     "allCaughtUpTitle": "সব পড়া হয়ে গেছে",
     "allCaughtUpSubtitle": "এখন কোনো অপঠিত নোটিশ নেই।",
     "attachment": "সংযুক্তি",
+    "attachmentOpenFailed": "সংযুক্তি খোলা যায়নি।",
     "time": {
       "justNow": "এইমাত্র",
       "minutesAgo": "{count} মিনিট আগে",
@@ -31,6 +32,13 @@
   },
   "common": {
     "retry": "আবার চেষ্টা করুন"
+  },
+  "debug": {
+    "menuTooltip": "ডিবাগ অ্যাকশন",
+    "failNextLoad": "পরবর্তী লোড ব্যর্থ করুন ও পুনরায় লোড করুন",
+    "failNextSave": "পরবর্তী সেভ ব্যর্থ করুন",
+    "failNextLoadScheduled": "পরবর্তী লোড ব্যর্থ হবে। পুনরায় লোড হচ্ছে...",
+    "failNextSaveScheduled": "পরবর্তী সেভ ব্যর্থ হবে। রোলব্যাক দেখতে একটি অপঠিত নোটিশ খুলুন বা সব পড়া হিসেবে চিহ্নিত করুন।"
   },
   "errors": {
     "network": "ইন্টারনেট সংযোগ নেই।",

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -120,7 +121,10 @@ class NoticeCard extends StatelessWidget {
                         ),
                         if (notice.attachmentUrl != null) ...[
                           const SizedBox(height: AppSpacing.md),
-                          _AttachmentChip(fileName: notice.attachmentFileName),
+                          _AttachmentChip(
+                            url: notice.attachmentUrl!,
+                            fileName: notice.attachmentFileName,
+                          ),
                         ],
                       ],
                     ],
@@ -179,8 +183,9 @@ class _CategoryIcon extends StatelessWidget {
 }
 
 class _AttachmentChip extends StatelessWidget {
-  const _AttachmentChip({required this.fileName});
+  const _AttachmentChip({required this.url, required this.fileName});
 
+  final String url;
   final String fileName;
 
   @override
@@ -188,36 +193,61 @@ class _AttachmentChip extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.attach_file_rounded,
-            size: 16,
-            color: scheme.onSurfaceVariant,
+    return Material(
+      color: scheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _openAttachment(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
           ),
-          const SizedBox(width: AppSpacing.xs),
-          Flexible(
-            child: Text(
-              '${'notices.attachment'.tr()} · $fileName',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelMedium?.copyWith(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.attach_file_rounded,
+                size: 16,
                 color: scheme.onSurfaceVariant,
               ),
-            ),
+              const SizedBox(width: AppSpacing.xs),
+              Flexible(
+                child: Text(
+                  '${'notices.attachment'.tr()} · $fileName',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
+    );
+  }
+
+  Future<void> _openAttachment(BuildContext context) async {
+    final uri = Uri.tryParse(url);
+    var launched = false;
+
+    if (uri != null) {
+      try {
+        launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } catch (_) {
+        launched = false;
+      }
+    }
+
+    if (launched || !context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(content: Text('notices.attachmentOpenFailed'.tr())),
     );
   }
 }

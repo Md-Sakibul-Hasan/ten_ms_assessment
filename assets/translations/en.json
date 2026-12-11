@@ -16,6 +16,7 @@
     "allCaughtUpTitle": "You're all caught up",
     "allCaughtUpSubtitle": "There are no unread notices right now.",
     "attachment": "Attachment",
+    "attachmentOpenFailed": "Couldn't open the attachment.",
     "time": {
       "justNow": "Just now",
       "minutesAgo": "{count}m ago",
@@ -31,6 +32,13 @@
   },
   "common": {
     "retry": "Retry"
+  },
+  "debug": {
+    "menuTooltip": "Debug actions",
+    "failNextLoad": "Fail next load & reload",
+    "failNextSave": "Fail next save",
+    "failNextLoadScheduled": "Next load will fail. Reloading...",
+    "failNextSaveScheduled": "Next save will fail. Open an unread notice or use Mark all read to see rollback."
   },
   "errors": {
     "network": "No internet connection.",

@@ -61,14 +61,16 @@ class NoticeRepositoryImpl implements NoticeRepository {
 
     _knownIds.addAll(response.notices.map((model) => model.id));
 
-    final notices = response.notices
-        .map((model) => model.toEntity())
-        .map(
-          (notice) => notice.copyWith(
-            isRead: notice.isRead || readIds.contains(notice.id),
-          ),
-        )
-        .toList(growable: false);
+    final notices =
+        response.notices
+            .map((model) => model.toEntity())
+            .map(
+              (notice) => notice.copyWith(
+                isRead: notice.isRead || readIds.contains(notice.id),
+              ),
+            )
+            .toList()
+          ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
 
     if (!unreadOnly) {
       return notices;

@@ -21,13 +21,18 @@ AsyncValue<List<Notice>> visibleNotices(Ref ref) {
   return ref.watch(noticeControllerProvider).whenData((state) {
     return switch (filter) {
       NoticeFilter.all => state.notices,
-      NoticeFilter.unread => state.notices
-          .where((notice) => !notice.isRead || notice.id == expandedId)
-          .toList(growable: false),
+      NoticeFilter.unread =>
+        state.notices
+            .where((notice) => !notice.isRead || notice.id == expandedId)
+            .toList(growable: false),
       NoticeFilter.exams => _byCategory(state.notices, NoticeCategory.exams),
       NoticeFilter.classes => _byCategory(
         state.notices,
         NoticeCategory.classes,
+      ),
+      NoticeFilter.general => _byCategory(
+        state.notices,
+        NoticeCategory.general,
       ),
     };
   });
@@ -43,10 +48,7 @@ int unreadCount(Ref ref) {
   return ref.watch(noticeControllerProvider).value?.unreadCount ?? 0;
 }
 
-List<Notice> _byCategory(
-  List<Notice> notices,
-  NoticeCategory category,
-) {
+List<Notice> _byCategory(List<Notice> notices, NoticeCategory category) {
   return notices
       .where((notice) => notice.category == category)
       .toList(growable: false);

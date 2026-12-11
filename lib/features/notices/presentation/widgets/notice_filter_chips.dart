@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../providers/notice_filter.dart';
+import '../providers/notice_selectors.dart';
 
-/// Horizontally scrollable All/Unread/Exams/Classes filter chips.
+/// Horizontally scrollable All/Unread/Category filter chips.
 ///
-/// Filtering is local and never triggers a request.
+/// Filtering is local and never triggers a request. The Unread chip carries a
+/// numeric badge backed by the optimistic [unreadCountProvider], so it counts
+/// down as soon as a notice is opened.
 class NoticeFilterChips extends ConsumerWidget {
   const NoticeFilterChips({super.key});
 
@@ -16,11 +19,13 @@ class NoticeFilterChips extends ConsumerWidget {
     NoticeFilter.unread,
     NoticeFilter.exams,
     NoticeFilter.classes,
+    NoticeFilter.general,
   ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selected = ref.watch(noticeFilterControllerProvider);
+    final unread = ref.watch(unreadCountProvider);
     final controller = ref.read(noticeFilterControllerProvider.notifier);
 
     return SingleChildScrollView(
@@ -35,10 +40,13 @@ class NoticeFilterChips extends ConsumerWidget {
         children: [
           for (final filter in _filters)
             Padding(
-              padding: const EdgeInsets.only(right: AppSpacing.sm),
+              padding: const EdgeInsets.only(left: AppSpacing.sm),
               child: _FilterChip(
                 label: _labelFor(filter),
                 selected: selected == filter,
+                badgeCount: filter == NoticeFilter.unread && unread > 0
+                    ? unread
+                    : null,
                 onTap: () => controller.select(filter),
               ),
             ),
@@ -53,6 +61,7 @@ class NoticeFilterChips extends ConsumerWidget {
       NoticeFilter.unread => 'notices.filterUnread'.tr(),
       NoticeFilter.exams => 'notices.category.exams'.tr(),
       NoticeFilter.classes => 'notices.category.classes'.tr(),
+      NoticeFilter.general => 'notices.category.general'.tr(),
     };
   }
 }
@@ -62,16 +71,20 @@ class _FilterChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.badgeCount,
   });
 
   final String label;
   final bool selected;
+  final int? badgeCount;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final badgeColor = selected ? scheme.onPrimary : scheme.primary;
+    final badgeTextColor = selected ? scheme.primary : scheme.onPrimary;
 
     return Semantics(
       button: true,
@@ -95,16 +108,70 @@ class _FilterChip extends StatelessWidget {
                 color: selected ? scheme.primary : scheme.outlineVariant,
               ),
             ),
-            child: Text(
-              label,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: selected
+                        ? scheme.onPrimary
+                        : scheme.onSurfaceVariant,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+                if (badgeCount != null) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 20,
+                      minHeight: 20,
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: badgeColor,
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusPill,
+                      ),
+                    ),
+                    child: Text(
+                      _formatCount(context, badgeCount!),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: badgeTextColor,
+                        fontWeight: FontWeight.w700,
+                        height: 1,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  String _formatCount(BuildContext context, int count) {
+    final text = count > 99 ? '99+' : '$count';
+    if (context.locale.languageCode != 'bn') return text;
+
+    const banglaDigits = <String>[
+      '০',
+      '১',
+      '২',
+      '৩',
+      '৪',
+      '৫',
+      '৬',
+      '৭',
+      '৮',
+      '৯',
+    ];
+    return text.replaceAllMapped(
+      RegExp(r'\d'),
+      (match) => banglaDigits[int.parse(match.group(0)!)],
     );
   }
 }
