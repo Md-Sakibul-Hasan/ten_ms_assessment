@@ -7,11 +7,17 @@ import 'package:flutter/widgets.dart';
 /// * ISO-8601 / date-time strings, e.g. `2026-12-11T09:45:00Z`
 /// * Time-only strings, e.g. `09:45:00` (combined with today's local date)
 ///
+/// Time-only values more than an hour ahead of the current time are treated as
+/// the previous day's occurrence. Without that fallback, a mock list containing
+/// only times can look entirely "just now" when the app is opened early in the
+/// day.
+///
 /// All calculations use the device's local time and timezone. The localized
 /// labels come from the `notices.time.*` keys in the translation files.
 abstract final class RelativeTimeFormatter {
   static const Duration _minute = Duration(minutes: 1);
   static const Duration _hour = Duration(hours: 1);
+  static const Duration _futureTimeOnlyTolerance = Duration(hours: 1);
 
   static final RegExp _timeOnly = RegExp(
     r'^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?$',
@@ -77,7 +83,7 @@ abstract final class RelativeTimeFormatter {
 
     if (hour > 23 || minute > 59 || second > 59) return null;
 
-    return DateTime(
+    final timeOnly = DateTime(
       reference.year,
       reference.month,
       reference.day,
@@ -85,6 +91,19 @@ abstract final class RelativeTimeFormatter {
       minute,
       second,
     );
+
+    if (timeOnly.difference(reference) > _futureTimeOnlyTolerance) {
+      return DateTime(
+        reference.year,
+        reference.month,
+        reference.day - 1,
+        hour,
+        minute,
+        second,
+      );
+    }
+
+    return timeOnly;
   }
 
   static bool _isSameCalendarDay(DateTime a, DateTime b) =>

@@ -51,7 +51,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
           ),
         ),
         actions: [
-          if (kDebugMode) _buildDebugMenu(),
+          //if (kDebugMode) _buildDebugMenu(),
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.sm),
             child: ConstrainedBox(
