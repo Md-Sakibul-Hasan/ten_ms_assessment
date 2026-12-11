@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/relative_time_formatter.dart';
 import '../../domain/entities/notice.dart';
 import '../../domain/entities/notice_category.dart';
 import '../utils/notice_localization.dart';
@@ -27,6 +28,10 @@ class NoticeCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final isUnread = !notice.isRead;
     final categoryLabel = 'notices.category.${notice.category.name}'.tr();
+    final publishedLabel = RelativeTimeFormatter.format(
+      notice.publishedAt,
+      locale: context.locale,
+    );
     final borderColor = isUnread
         ? scheme.outlineVariant
         : scheme.outlineVariant.withValues(alpha: 0.55);
@@ -96,7 +101,7 @@ class NoticeCard extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        '${notice.displayTime} · $categoryLabel',
+                        '$publishedLabel · $categoryLabel',
                         style: theme.textTheme.bodySmall?.copyWith(
                           height: 1.4,
                           color: scheme.onSurfaceVariant.withValues(

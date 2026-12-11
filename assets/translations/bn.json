@@ -15,6 +15,13 @@
     "allCaughtUpTitle": "সব পড়া হয়ে গেছে",
     "allCaughtUpSubtitle": "এখন কোনো অপঠিত নোটিশ নেই।",
     "attachment": "সংযুক্তি",
+    "time": {
+      "justNow": "এইমাত্র",
+      "minutesAgo": "{count} মিনিট আগে",
+      "hoursAgo": "{count} ঘণ্টা আগে",
+      "yesterday": "গতকাল",
+      "daysAgo": "{count} দিন আগে"
+    },
     "category": {
       "classes": "ক্লাস",
       "general": "সাধারণ",

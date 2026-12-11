@@ -11,13 +11,6 @@ extension NoticeLocalization on Notice {
   String localizedBody(BuildContext context) =>
       context.locale.languageCode == 'bn' ? bodyBn : bodyEn;
 
-  /// `09:45:00` -> `09:45`; leaves unexpected values untouched.
-  String get displayTime {
-    final parts = publishedAt.split(':');
-    if (parts.length >= 2) return '${parts[0]}:${parts[1]}';
-    return publishedAt;
-  }
-
   /// File name from [attachmentUrl], used for the attachment chip.
   String get attachmentFileName {
     final url = attachmentUrl;

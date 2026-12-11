@@ -15,6 +15,13 @@
     "allCaughtUpTitle": "You're all caught up",
     "allCaughtUpSubtitle": "There are no unread notices right now.",
     "attachment": "Attachment",
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{count}m ago",
+      "hoursAgo": "{count}h ago",
+      "yesterday": "Yesterday",
+      "daysAgo": "{count}d ago"
+    },
     "category": {
       "classes": "Classes",
       "general": "General",
