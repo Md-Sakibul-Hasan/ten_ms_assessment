@@ -8,8 +8,7 @@ import 'notice_local_data_source.dart';
 ///
 /// This is what lets read state survive an app restart.
 class NoticeLocalDataSourceImpl implements NoticeLocalDataSource {
-  NoticeLocalDataSourceImpl({required SharedPreferences preferences})
-    : _preferences = preferences;
+  NoticeLocalDataSourceImpl(this._preferences);
 
   final SharedPreferences _preferences;
 

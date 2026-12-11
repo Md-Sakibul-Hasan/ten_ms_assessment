@@ -31,7 +31,7 @@ Future<NoticeRepository> noticeRepository(Ref ref) async {
   final preferences = await SharedPreferences.getInstance();
 
   return NoticeRepositoryImpl(
-    remoteDataSource: NoticeRemoteDataSourceImpl(dio: dio),
-    localDataSource: NoticeLocalDataSourceImpl(preferences: preferences),
+    remoteDataSource: NoticeRemoteDataSourceImpl(dio),
+    localDataSource: NoticeLocalDataSourceImpl(preferences),
   );
 }

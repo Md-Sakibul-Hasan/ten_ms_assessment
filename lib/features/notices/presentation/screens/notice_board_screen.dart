@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/di/notices_di.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -49,6 +51,7 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
           ),
         ),
         actions: [
+          if (kDebugMode) _buildDebugMenu(),
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.sm),
             child: ConstrainedBox(
@@ -130,6 +133,45 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
     );
   }
 
+  Widget _buildDebugMenu() {
+    return PopupMenuButton<_DebugAction>(
+      tooltip: 'debug.menuTooltip'.tr(),
+      icon: const Icon(Icons.bug_report_outlined),
+      onSelected: (action) {
+        if (action == _DebugAction.failNextLoad) {
+          _debugFailNextLoad();
+        } else {
+          _debugFailNextSave();
+        }
+      },
+      itemBuilder: (context) => <PopupMenuEntry<_DebugAction>>[
+        PopupMenuItem<_DebugAction>(
+          value: _DebugAction.failNextLoad,
+          child: Text('debug.failNextLoad'.tr()),
+        ),
+        PopupMenuItem<_DebugAction>(
+          value: _DebugAction.failNextSave,
+          child: Text('debug.failNextSave'.tr()),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _debugFailNextLoad() async {
+    final adapter = await ref.read(mockNoticeApiAdapterProvider.future);
+    adapter.debugFailNextLoad();
+    if (!mounted) return;
+    _showInfoSnackBar('debug.failNextLoadScheduled'.tr());
+    ref.invalidate(noticeControllerProvider);
+  }
+
+  Future<void> _debugFailNextSave() async {
+    final adapter = await ref.read(mockNoticeApiAdapterProvider.future);
+    adapter.debugFailNextSave();
+    if (!mounted) return;
+    _showInfoSnackBar('debug.failNextSaveScheduled'.tr());
+  }
+
   Future<void> _refresh() async {
     try {
       await ref.read(noticeControllerProvider.notifier).refresh();
@@ -192,6 +234,12 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
     }
   }
 
+  void _showInfoSnackBar(String message) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
   void _showFailureSnackBar({
     required String message,
     required VoidCallback onRetry,
@@ -228,3 +276,5 @@ class _NoticeBoardScreenState extends ConsumerState<NoticeBoardScreen> {
     );
   }
 }
+
+enum _DebugAction { failNextLoad, failNextSave }

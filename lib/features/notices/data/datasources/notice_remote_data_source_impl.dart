@@ -10,7 +10,7 @@ import 'notice_remote_data_source.dart';
 /// Dio's adapter (the mock adapter in this project). Transport failures are
 /// translated into the app's shared exceptions so callers never see Dio types.
 class NoticeRemoteDataSourceImpl implements NoticeRemoteDataSource {
-  NoticeRemoteDataSourceImpl({required Dio dio}) : _dio = dio;
+  NoticeRemoteDataSourceImpl(this._dio);
 
   final Dio _dio;
 
